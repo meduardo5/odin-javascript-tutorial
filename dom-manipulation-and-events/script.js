@@ -35,3 +35,80 @@ btn1.onclick = () => alert("Hello World"); // using arrow function
 
 const btn2 = document.querySelector("#btn2");
 btn2.addEventListener("click", () => {alert("Hello World");}); // using event listeners
+
+btn1.addEventListener("click", function(e){
+    console.log(e);
+})
+
+btn1.addEventListener("click", function(e){
+    console.log(e.target);
+})
+
+btn1.addEventListener("click", function(e){
+    e.target.style.background = "yellow";
+})
+
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach((button) => {
+    button.addEventListener("click", (e) => {
+        alert(button.id);
+        console.log(e.button);
+    });
+});
+
+newDiv.addEventListener("click", (event) => {
+    console.log(`screenX: ${event.screenX} screenY: ${event.screenY}`);
+    console.log(`clientX: ${event.clientX} clientY: ${event.clientY}`);
+});
+
+const msg = document.getElementById("#message");
+
+msg.addEventListener("keydown", (event) => {
+    console.log(event);
+    console.log(`Key: ${event.key}, Code: ${event.code}`);
+});
+
+msg.addEventListener("keyup", (event) => {
+    console.log(event);
+});
+
+msg.addEventListener("keypress", (event) => {
+    console.log(event);
+});
+
+let menu = document.querySelector("#menu");
+
+// example of event delegation
+menu.addEventListener("click", (event) => {
+    let target = event.target;
+
+    // retrieves the id name assigned to clicked element
+    switch(target.id) {
+        case 'home':
+            console.log('Home menu item was clicked');
+            break;
+        case 'dashboard':
+            console.log('Dashboard menu item was clicked');
+            break;
+        case 'report':
+            console.log('Report menu item was clicked');
+            break;
+    }
+});
+
+let eventBtn = document.querySelector(".btn");
+
+eventBtn.addEventListener("click", function () {
+    alert("Mouse Clicked");
+});
+
+let clickEvent = new Event("click");
+
+eventBtn.dispatchEvent(clickEvent);
+
+function highlight(elme){
+    elme.style.backgroundColor = "yellow";
+}
+
+highlight(eventBtn);
