@@ -32,7 +32,7 @@
 
     <script>
         // Create three variables that hold references to the list (<ul>), <input>, and <button> elements.
-        const ul = document.querySelector("ul");
+        const list = document.querySelector("ul");
         const input = document.querySelector("input");
         const button = document.querySelector("button");
 
@@ -46,23 +46,24 @@
             //console.log(input.value);
 
             // Create three new elements — a list item (<li>), a <span>, and a <button> — and store them in variables.
-            const item = document.createElement("li");
-            const span = document.createElement("span");
-            const button = document.createElement("button");
+            const listItem = document.createElement("li");
+            const listSpan = document.createElement("span");
+            const listButton = document.createElement("button");
 
-            item.append(span, button);
+            listItem.append(listSpan, listButton);
             //console.log(item);
 
-            span.textContent = value;
-            button.textContent = "Delete"
+            listSpan.textContent = value;
+            listButton.textContent = "Delete"
             //console.log(span);
 
-            ul.appendChild(item);
+            list.appendChild(listItem);
 
-            button.addEventListener("click", () => {
-                ul.removeChild(item);
+            listButton.addEventListener("click", () => {
+                list.removeChild(listItem);
             })
 
+            input.focus();
 
         })
 
